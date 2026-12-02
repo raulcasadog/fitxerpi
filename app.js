@@ -163,7 +163,9 @@ function effectiveStatus(lib, ref = today){
     }
     return {status:'tancat', label:'Tancada'};
   }
-  if(lib.estat === 'restringit') return {status:'restringit', label:'Restringida', properaTancament: properTancamentFutur(lib, ref)};
+  // Una restricció també pot quedar programada amb tancament_inici: abans d'aquesta data compta com a oberta.
+  const restringitVigent = lib.estat === 'restringit' && !(iniciManual && ref < iniciManual);
+  if(restringitVigent) return {status:'restringit', label:'Restringida', properaTancament: properTancamentFutur(lib, ref)};
   if(lib.estat === 'no_actiu') return {status:'no_actiu', label:'No activa'};
   return {status:'obert', label:'Oberta', properaTancament: properTancamentFutur(lib, ref)};
 }
@@ -533,6 +535,7 @@ function etiquetaFull(f){
   let tag;
   if(st.status === 'tancat') tag = 'Tancada';
   else if(st.status === 'no_actiu') tag = 'No activa';
+  else if(f.lib.etiqueta) tag = f.lib.etiqueta;
   else if(/magatzem/i.test(f.lib.observacions || '')) tag = 'No magatzem';
   else tag = 'Només rep';
   return {status: st.status, tag, parcial: f.estats.some(s => s.status === 'obert')};

@@ -1446,9 +1446,9 @@
   "codi": "b821",
   "valises": 4,
   "freq": "dilluns, dimarts, dimecres, dijous i divendres",
-  "estat": "obert",
-  "observacions": "",
-  "tancament_inici": null,
+  "estat": "restringit",
+  "observacions": "Sala infantil tancada per obres a partir del 9/12. Des del 3/12 no es poden fer reserves de PI de documents de la sala infantil (inclòs el fons Famílies): les peticions seran denegades o redirigides a altres biblioteques.",
+  "tancament_inici": "2026-12-03",
   "tancament_fi": null,
   "id": 34,
   "horaris": {
@@ -1487,7 +1487,10 @@
     "observacions": "L'horari d'estiu comença el dia: 24 de juny Observacions de l'horari: Amb motiu de la convocatòria de vaga, els horaris i els serveis de la biblioteca es poden veure afectats. Es recomana contactar prèviament amb la biblioteca, telefònicament o per correu electrònic, per confirmar-ne l’horari d’obertura i la disponibilitat dels serveis. * La biblioteca romandrà tancada els següents dies festius: - 24 de juny (Sant Joan) - 15 d'agost (l'Assumpció) - 11 de setembre (Diada Nacional de Catalunya) - 24 de setembre (Mare de Déu de la Mercè)"
    },
    "web_oficial": "https://www.bcn.cat/bibsagradafamilia"
-  }
+  },
+  "motiu": "Obres",
+  "restriccio": "no serveix fons infantil ni Famílies",
+  "etiqueta": "No infantil"
  },
  {
   "nom": "Barcelona. Sant Antoni-Joan Oliver",
