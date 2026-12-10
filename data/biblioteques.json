@@ -11052,9 +11052,9 @@
   "freq": "dilluns i dimecres",
   "estat": "tancat",
   "motiu": "Obres",
-  "observacions": "Tancada per obres de millora d'accessibilitat des del 23/11, com a mínim fins divendres 11/12. No es poden fer reserves de préstec interbibliotecari: les peticions que arribin no es podran atendre. Podria reobrir dissabte 12/12 (pendent de confirmar).",
+  "observacions": "Tancada des del 23/11 (obres de millora d'accessibilitat i, ara, un problema amb el mobiliari). No obrirà com a mínim fins divendres 18/12 (pendent de confirmar). No es poden fer reserves de préstec interbibliotecari. Boomerang: continuen rebent maletes fins a nou avís, ja que el personal hi treballa a dins.",
   "tancament_inici": "2026-11-23",
-  "tancament_fi": "2026-12-11",
+  "tancament_fi": "2026-12-17",
   "id": 223,
   "horaris": {
    "web": "https://bibliotecavirtual.diba.cat/terrassa-biblioteca-districte-6",
