@@ -902,8 +902,8 @@
   "codi": "b861",
   "valises": 4,
   "freq": "dilluns, dimarts, dimecres, dijous i divendres",
-  "estat": "obert",
-  "observacions": "",
+  "estat": "restringit",
+  "observacions": "No es poden fer reserves de PI de documents de la segona planta (fons especial de viatges i matèries d'adults: sociologia, etc.): les peticions seran denegades o redirigides a altres biblioteques.",
   "tancament_inici": null,
   "tancament_fi": null,
   "id": 23,
@@ -943,7 +943,10 @@
     "observacions": "L'horari d'estiu comença el dia: 23 de juny Observacions de l'horari: Amb motiu de la convocatòria de vaga, els horaris i els serveis de la biblioteca es poden veure afectats. Es recomana contactar prèviament amb la biblioteca, telefònicament o per correu electrònic, per confirmar-ne l’horari d’obertura i la disponibilitat dels serveis. La biblioteca romandrà tancada els següents dies festius : - 24 de juny (Sant Joan) - 15 d'agost (Assumpció) - 11 de setembre (Diada Nacional de Catalunya) - 24 de setembre (Mare de Déu de la Mercè) Horaris especials per vigília de festius assenyalats, de 9.30 h a 13.30 h: 23 de juny"
    },
    "web_oficial": "https://www.bcn.cat/bibjaumefuster"
-  }
+  },
+  "motiu": "Restricció PI",
+  "restriccio": "no serveix documents de la 2a planta (viatges i adults)",
+  "etiqueta": "No 2a planta"
  },
  {
   "nom": "Barcelona. Joan Miró",
