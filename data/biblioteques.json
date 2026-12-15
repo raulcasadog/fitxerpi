@@ -362,10 +362,10 @@
   "codi": "b872",
   "valises": 3,
   "freq": "dilluns i dimecres",
-  "estat": "obert",
-  "observacions": "",
-  "tancament_inici": null,
-  "tancament_fi": null,
+  "estat": "tancat",
+  "observacions": "Sense PI a partir del 16/12. Tancada per obres de millora del 21/12 al 10/01. No s'hi poden fer reserves de PI: les peticions seran denegades o redirigides a altres biblioteques.",
+  "tancament_inici": "2026-12-16",
+  "tancament_fi": "2027-01-10",
   "id": 12,
   "horaris": {
    "web": "https://bibliotecavirtual.diba.cat/barcelona-horta-guinardo-biblioteca-el-carmel-juan-marse",
@@ -403,7 +403,8 @@
     "observacions": "L'horari d'estiu comença el dia: 24 de juny Observacions de l'horari: Amb motiu de la convocatòria de vaga, els horaris i els serveis de la biblioteca es poden veure afectats. Es recomana contactar prèviament amb la biblioteca, telefònicament o per correu electrònic, per confirmar-ne l’horari d’obertura i la disponibilitat dels serveis. Per vacances d'estiu, la biblioteca romandrà tancada de l'1 al 31 d'agost, tots dos inclosos. La bústia de retorn també romandrà tancada durant les mateixes dates. * La biblioteca romandrà tancada els següents dies: - 24 de juny (Sant Joan) - 11 de setembre (Diada Nacional de Catalunya) - 24 de setembre (Mare de Déu de la Mercè) Horari especial: - El 23 de juny la biblioteca obrirà de 9.30 h a 13.30 h."
    },
    "web_oficial": "https://www.bcn.cat/bibelcarmel"
-  }
+  },
+  "motiu": "Obres"
  },
  {
   "nom": "Barcelona. El Clot-Josep Benet",
