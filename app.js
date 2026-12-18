@@ -27,6 +27,70 @@ const DIES_LABEL = {
   divendres: 'Divendres', dissabte: 'Dissabte', diumenge: 'Diumenge'
 };
 
+// ------------------------------------------------------------
+// Festius oficials de Catalunya (calendari de la Generalitat).
+// 2027: Ordre EMT/52/2026 (DOGC 01/04/2026). Els festius locals no hi són,
+// perquè canvien a cada municipi. Cal afegir cada any nou quan es publiqui.
+// ------------------------------------------------------------
+const FESTIUS = {
+  '2026-01-01': "Cap d'Any", '2026-01-06': 'Reis', '2026-04-03': 'Divendres Sant',
+  '2026-04-06': 'Dilluns de Pasqua', '2026-05-01': 'Festa del Treball', '2026-06-24': 'Sant Joan',
+  '2026-08-15': "L'Assumpció", '2026-09-11': 'Diada', '2026-10-12': 'Festa Nacional',
+  '2026-12-08': 'La Puríssima', '2026-12-25': 'Nadal', '2026-12-26': 'Sant Esteve',
+  '2027-01-01': "Cap d'Any", '2027-01-06': 'Reis', '2027-03-26': 'Divendres Sant',
+  '2027-03-29': 'Dilluns de Pasqua', '2027-05-01': 'Festa del Treball', '2027-06-24': 'Sant Joan',
+  '2027-09-11': 'Diada', '2027-10-12': 'Festa Nacional', '2027-11-01': 'Tots Sants',
+  '2027-12-06': 'La Constitució', '2027-12-08': 'La Puríssima', '2027-12-25': 'Nadal'
+};
+
+function isoDia(d){
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+function festiu(d){ return FESTIUS[isoDia(d)] || null; }
+
+// Festius entre dues dates (ambdues incloses), en ordre.
+function festiusEntre(desde, fins){
+  const out = [];
+  const d = new Date(desde);
+  while(d <= fins){
+    const nom = festiu(d);
+    if(nom) out.push({data: new Date(d), nom});
+    d.setDate(d.getDate() + 1);
+  }
+  return out;
+}
+
+const fmtFestiu = f => `${DIES_CURTS_F[f.data.getDay()]} ${f.data.toLocaleDateString('ca-ES', {day:'2-digit', month:'2-digit'})} (${f.nom})`;
+const DIES_CURTS_F = ['dg', 'dl', 'dt', 'dc', 'dj', 'dv', 'ds'];
+
+// Període de Nadal: del 15 de desembre al 7 de gener.
+function esPeriodeNadal(ref = today){
+  const m = ref.getMonth(), dia = ref.getDate();
+  return (m === 11 && dia >= 15) || (m === 0 && dia <= 7);
+}
+const TEXT_NADAL = "Durant el període de Nadal els horaris de les biblioteques poden canviar: moltes tanquen dies puntuals (24 i 31 de desembre, 2 i 5 de gener…) que no surten al llistat oficial de PI. Abans de fer una petició, consulta els avisos a la fitxa de la biblioteca.";
+
+// Avisos generals a dalt de la web: festiu avui, propers festius i període de Nadal.
+function renderAvisosGenerals(){
+  const el = document.getElementById('avisos-generals');
+  if(!el) return;
+  const parts = [];
+  const avui = festiu(today);
+  if(avui){
+    parts.push(`<div class="notice closed"><span class="notice-icon">&#128197;</span><span><b>Avui és festiu (${avui}).</b> Les biblioteques tanquen i no es gestionen peticions de PI.</span></div>`);
+  }
+  const dema = new Date(today); dema.setDate(dema.getDate() + 1);
+  const limit = new Date(today); limit.setDate(limit.getDate() + 14);
+  const propers = festiusEntre(dema, limit);
+  if(propers.length){
+    parts.push(`<div class="notice upcoming"><span class="notice-icon">&#128197;</span><span><b>Propers festius oficials</b> (sense servei de PI): ${propers.map(fmtFestiu).join(', ')}.</span></div>`);
+  }
+  if(esPeriodeNadal()){
+    parts.push(`<div class="notice avis"><span class="notice-icon">&#127876;</span><span><b>Horaris de Nadal.</b> ${TEXT_NADAL.replace(/^Durant el període de Nadal els horaris/, 'Els horaris')}</span></div>`);
+  }
+  el.innerHTML = parts.join('');
+}
+
 // Decideix si avui toca l'horari d'hivern o el d'estiu, comparant la
 // data d'avui amb les dates d'inici de cada temporada que ens dona
 // l'API (camp "inici": {dia, mes}). El període d'estiu és el que va
@@ -365,6 +429,10 @@ function renderDetail(lib){
     notice = `<div class="notice restricted"><span class="notice-icon">&#9432;</span><span>${lib.observacions}</span></div>`;
   }
 
+  if(festiu(today) && st.status !== 'tancat'){
+    notice += `<div class="notice closed"><span class="notice-icon">&#128197;</span><span>Avui és festiu (${festiu(today)}): la biblioteca no gestiona PI.</span></div>`;
+  }
+
   if(st.properaTancament){
     const fmt = d => d.toLocaleDateString('ca-ES', {day:'2-digit', month:'2-digit'});
     notice += `<div class="notice upcoming"><span class="notice-icon">&#128197;</span><span>Tancarà per vacances d'estiu del ${fmt(st.properaTancament.inici)} al ${fmt(st.properaTancament.fi)}.</span></div>`;
@@ -585,12 +653,21 @@ function renderFullSetmanal(gran = false){
       return inici > dies[4] && inici <= limit;
     })
     .sort((a, b) => a.tancament_inici.localeCompare(b.tancament_inici));
-  const avisos = propers.length
-    ? `<div class="fp-avisos">${propers.map(lib => {
-        const nom = nomFull(lib.nom);
-        return `<p><i>ⓘ</i><b>${escHtml(lib.codi)} ${escHtml(nom.municipi)}${nom.branca ? ` ${escHtml(nom.branca)}` : ''}:</b> ${escHtml(lib.observacions)}</p>`;
-      }).join('')}</div>`
-    : '';
+  // Festius oficials de la setmana (dilluns a dissabte): ningú serveix PI.
+  const dissabte = new Date(dies[4]); dissabte.setDate(dissabte.getDate() + 1);
+  const festiusSetmana = festiusEntre(dies[0], dissabte);
+  const liniesAvis = [];
+  if(festiusSetmana.length){
+    liniesAvis.push(`<p><i>ⓘ</i><b>Festius sense PI:</b> ${escHtml(festiusSetmana.map(fmtFestiu).join(', '))}.</p>`);
+  }
+  if(dies.some(d => esPeriodeNadal(d))){
+    liniesAvis.push(`<p><i>ⓘ</i><b>Nadal:</b> els horaris poden canviar; hi pot haver tancaments puntuals que no surten aquí.</p>`);
+  }
+  propers.forEach(lib => {
+    const nom = nomFull(lib.nom);
+    liniesAvis.push(`<p><i>ⓘ</i><b>${escHtml(lib.codi)} ${escHtml(nom.municipi)}${nom.branca ? ` ${escHtml(nom.branca)}` : ''}:</b> ${escHtml(lib.observacions)}</p>`);
+  });
+  const avisos = liniesAvis.length ? `<div class="fp-avisos">${liniesAvis.join('')}</div>` : '';
 
   const generat = new Date().toLocaleDateString('ca-ES', {day:'2-digit', month:'2-digit', year:'2-digit'});
   const asterisc = files.some(f => f.et.parcial) ? ' · * no tota la setmana' : '';
@@ -632,4 +709,5 @@ window.addEventListener('afterprint', () => {
   document.title = titolOriginal;
 });
 
+renderAvisosGenerals();
 loadData();

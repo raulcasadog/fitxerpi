@@ -199,6 +199,9 @@ h1 em{font-style:normal; color:var(--accent);}
   color:var(--ink);
 }
 .notice + .notice{margin-top:10px;}
+.avisos-generals:empty{display:none;}
+.avisos-generals{margin-bottom:22px;}
+.avisos-generals .notice:first-child{margin-top:0;}
 .notice.closed{background:color-mix(in srgb, var(--st-tancat) 9%, transparent);}
 .notice.restricted, .notice.avis{background:color-mix(in srgb, var(--st-restringit) 9%, transparent);}
 .notice.upcoming{background:color-mix(in srgb, var(--accent) 9%, transparent);}
