@@ -1,0 +1,64 @@
+# Actualitza els horaris de les biblioteques (camp "horaris" de data/biblioteques.json)
+# a partir de l'API de dades obertes de la Diputació (do.diba.cat).
+#
+# Com fer-lo servir: pestanya Actions > "Actualitza horaris de biblioteques" > Run workflow.
+# - Si NO marques "Publicar", només fa la prova: mostra com queda la BCT i quantes
+#   biblioteques canviarien, sense desar res.
+# - Si marques "Publicar", desa el resultat al repositori i la web s'actualitza.
+#
+# També s'executa sol cada dilluns i publica si hi ha canvis.
+
+name: Actualitza horaris de biblioteques
+
+on:
+  workflow_dispatch:
+    inputs:
+      publicar:
+        description: "Publicar el resultat (si no es marca, només és una prova)"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "23 5 * * 1"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-dades
+  cancel-in-progress: false
+
+jobs:
+  actualitza:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Descarrega el repositori
+        uses: actions/checkout@v4
+
+      - name: Prepara Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Mostra com quedaria la BCT (cts1)
+        run: node scripts/sync-horaris.js --test cts1
+
+      - name: Actualitza els horaris
+        run: node scripts/sync-horaris.js
+
+      - name: Resum dels canvis
+        run: git diff --stat -- data/biblioteques.json
+
+      - name: Publica els canvis
+        if: ${{ github.event_name == 'schedule' || inputs.publicar }}
+        run: |
+          if git diff --quiet -- data/biblioteques.json; then
+            echo "No hi ha cap canvi per publicar."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/biblioteques.json
+          git commit -m "Actualitza horaris de biblioteques ($(date +%d/%m/%Y))"
+          git pull --rebase origin main
+          git push origin HEAD:main
