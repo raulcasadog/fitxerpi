@@ -15,16 +15,16 @@ on:
         description: "Publicar el resultat (si no es marca, només és una prova)"
         type: boolean
         default: false
-  # Execució mensual. Es pot activar traient el # de les dues línies següents,
-  # quan una prova hagi demostrat que el resultat és bo.
-  # schedule:
-  #   - cron: "17 6 1 * *"
+  # Execució setmanal (dilluns i dijous de matinada). Si les comprovacions
+  # de resum-avisos.js fallen, no publica res.
+  schedule:
+    - cron: "47 5 * * 1,4"
 
 permissions:
   contents: write
 
 concurrency:
-  group: sync-avisos
+  group: sync-dades
   cancel-in-progress: false
 
 jobs:
