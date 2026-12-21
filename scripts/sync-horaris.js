@@ -33,6 +33,8 @@ const MINIM_BIBLIOTEQUES = 200; // si l'API en torna menys, alguna cosa va malam
 function stripHtml(html) {
   if (!html) return '';
   return String(html)
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
     .replace(/<br\s*\/?>/gi, ' ')
     .replace(/<[^>]+>/g, ' ')
     .replace(/&nbsp;/g, ' ')
