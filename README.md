@@ -106,21 +106,26 @@ compatibilitat amb el codi existent) amb aquesta forma:
 
 Com que un enllaç web gairebé mai canvia, no cal actualitzar-ho gaire sovint.
 
-## Actualització automàtica dels enllaços web (GitHub Actions)
+## Actualització automàtica (GitHub Actions)
 
-Aquest projecte inclou `.github/workflows/sync-web.yml`, que fa que
-GitHub executi `scripts/sync-web.js` **per tu**, sense que hagis
-d'instal·lar res al teu ordinador:
+Hi ha dos workflows que s'executen sols i publiquen si hi ha canvis:
 
-- **Automàticament**: un cop al mes, GitHub descarrega els enllaços web
-  actualitzats i els puja al repositori tot sol (si hi ha canvis).
-- **Manualment, quan vulguis**: vés a la pestanya **Actions** del teu
-  repositori a GitHub → selecciona "Actualitza enllaços web de biblioteques"
-  al menú lateral → clica el botó **"Run workflow"**.
+- **"Actualitza horaris de biblioteques"** (`sync-horaris.yml` → `scripts/sync-horaris.js`):
+  cada dilluns llegeix l'API de dades obertes de la Diputació (do.diba.cat) i
+  actualitza el camp `horaris` (horari d'hivern i d'estiu, data d'inici de cada
+  temporada, observacions, telèfon, correu, adreça i webs). Si l'API falla o
+  torna menys de 200 biblioteques, no toca res.
+- **"Actualitza avisos de biblioteques"** (`sync-avisos.yml` → `scripts/sync-avisos.js`):
+  dilluns i dijous llegeix la fitxa de cada biblioteca a la Biblioteca virtual
+  i desa els avisos puntuals (horaris de Nadal, tancaments, vagues…) al camp
+  `avisos`. Si les comprovacions de `resum-avisos.js` fallen, no publica res.
 
-No necessites fer res més un cop pujat el projecte: en un parell de minuts
-tindràs el `data/biblioteques.json` actualitzat i, com que GitHub Pages es
-regenera sol en cada canvi, la web es posarà al dia automàticament.
+Per executar-los a mà: pestanya **Actions** → tria el workflow → **Run workflow**.
+Si no marques "Publicar", només fan la prova i mostren el resultat.
+
+⚠️ `scripts/sync-web.js` és antic: substitueix tot el camp `horaris` i
+n'esborraria els horaris. No s'ha de fer servir; `sync-horaris.js` ja
+actualitza també els enllaços web.
 
 ## Provar-ho en local abans de publicar
 
