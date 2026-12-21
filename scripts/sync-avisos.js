@@ -186,7 +186,8 @@ function extractObservacions(pageHtml) {
   // tancament no han encaixat amb l'HTML real d'aquesta pàgina en concret i
   // hem capturat molt més del compte (activitats, peu de pàgina...), tallem
   // a una longitud raonable en lloc de guardar-ho tot sencer.
-  const MAX_LEN = 700;
+  // La web en mostra un tros i un botó per veure'l sencer, així que es guarda complet.
+  const MAX_LEN = 4000;
   if (text.length > MAX_LEN) {
     const cut = text.slice(0, MAX_LEN);
     const lastDot = cut.lastIndexOf('.');

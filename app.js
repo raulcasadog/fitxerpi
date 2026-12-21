@@ -407,6 +407,29 @@ const COLORS = {
   no_actiu: {stripe:'var(--st-no_actiu)', stamp:'var(--st-no_actiu)'}
 };
 
+// Avís de la Biblioteca virtual: si és llarg, se'n mostra un tros i un botó
+// per desplegar-lo sencer (el gestiona el listener de clic de detailEl).
+const AVIS_PREVIEW = 260;
+function renderAvis(avis){
+  const text = avis.text.trim();
+  const font = `<a class="avis-font" href="${avis.url}" target="_blank" rel="noopener">Font: bibliotecavirtual.diba.cat &rarr;</a>`;
+  let cos;
+  if(text.length <= AVIS_PREVIEW + 80){
+    cos = text;
+  } else {
+    let tall = text.lastIndexOf(' ', AVIS_PREVIEW);
+    if(tall < AVIS_PREVIEW / 2) tall = AVIS_PREVIEW;
+    cos = `<span class="avis-curt">${text.slice(0, tall)}…</span><span class="avis-sencer" hidden>${text}</span>
+      <button type="button" class="avis-toggle" aria-expanded="false">Mostra l'avís sencer</button>`;
+  }
+  return `
+      <div class="notice avis">
+        <span class="notice-icon">&#128276;</span>
+        <span class="avis-cos">${cos}${font}</span>
+      </div>
+    `;
+}
+
 function renderDetail(lib){
   const st = effectiveStatus(lib);
   const colors = COLORS[st.status];
@@ -439,15 +462,7 @@ function renderDetail(lib){
   }
 
   if(lib.avisos && lib.avisos.text){
-    notice += `
-      <div class="notice avis">
-        <span class="notice-icon">&#128276;</span>
-        <span>
-          ${lib.avisos.text}
-          <a class="avis-font" href="${lib.avisos.url}" target="_blank" rel="noopener">Font: bibliotecavirtual.diba.cat &rarr;</a>
-        </span>
-      </div>
-    `;
+    notice += renderAvis(lib.avisos);
   }
 
   detailEl.innerHTML = `
@@ -699,6 +714,17 @@ function imprimirFull(gran){
   document.body.classList.add('print-pi');
   window.print();
 }
+
+detailEl.addEventListener('click', (e) => {
+  const btn = e.target.closest('.avis-toggle');
+  if(!btn) return;
+  const cos = btn.closest('.avis-cos');
+  const obert = btn.getAttribute('aria-expanded') === 'true';
+  cos.querySelector('.avis-curt').hidden = !obert;
+  cos.querySelector('.avis-sencer').hidden = obert;
+  btn.setAttribute('aria-expanded', String(!obert));
+  btn.textContent = obert ? "Mostra l'avís sencer" : "Amaga";
+});
 
 document.getElementById('print-week').addEventListener('click', () => imprimirFull(false));
 document.getElementById('print-week-a4').addEventListener('click', () => imprimirFull(true));
