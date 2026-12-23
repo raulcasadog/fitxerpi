@@ -11354,46 +11354,6 @@
    "font": "bibliotecavirtual.diba.cat",
    "url": "https://bibliotecavirtual.diba.cat/terrassa-biblioteca-districte-6",
    "actualitzat": "2026-12-21"
-  },
-  "horari_especial": {
-   "titol": "Horari de Nadal",
-   "periodes": [
-    {
-     "inici": "2026-12-21",
-     "fi": "2026-12-27",
-     "hores": "Tancat"
-    },
-    {
-     "inici": "2026-12-28",
-     "fi": "2026-12-29",
-     "hores": "De 16 h a 20 h"
-    },
-    {
-     "inici": "2026-12-30",
-     "fi": "2026-12-30",
-     "hores": "De 9.30 h a 13.30 h i de 16 h a 20 h"
-    },
-    {
-     "inici": "2026-12-31",
-     "fi": "2026-12-31",
-     "hores": "De 9.30 h a 13.30 h"
-    },
-    {
-     "inici": "2027-01-01",
-     "fi": "2027-01-02",
-     "hores": "Tancat"
-    },
-    {
-     "inici": "2027-01-05",
-     "fi": "2027-01-05",
-     "hores": "De 9.30 h a 13.30 h"
-    },
-    {
-     "inici": "2027-01-06",
-     "fi": "2027-01-06",
-     "hores": "Tancat"
-    }
-   ]
   }
  },
  {
