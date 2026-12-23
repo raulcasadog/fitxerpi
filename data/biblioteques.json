@@ -10808,10 +10808,60 @@
    "web_oficial": "https://www.terrassa.cat/bct"
   },
   "avisos": {
-   "text": "🌙 AULES D'ESTUDI NOCTURN – BIBLIOTECA CENTRAL DE TERRASSA Del 14 de desembre de 2026 al 30 de gener de 2027 Durant el període d'exàmens, la Biblioteca Central de Terrassa (BCT) amplia el seu horari habitual per oferir un espai d'estudi nocturn. 🕒 Horari especial De dilluns a divendres: de 20 a 24 h. Dissabtes: de 19 a 24 h. 📅 Dies de tancament Desembre de 2026: 24, 25, 26, 27 i 31. Gener de 2027: 1, 2, 5 i 6. Durant aquest horari, la biblioteca funcionarà com a aula d'estudi i disposarà de connexió Wi-Fi. ℹ️ Més informació: Aules d'estudi – Ajuntament de Terrassa 🌿🎄✨🔴🌿🟡✨🎄🌿 🎄 Horari de Nadal Biblioteca Central de Terrassa · 2026–2027 Del 21 de desembre al 6 de gener 21, 22 i 23 de desembre 9.30–14 h · 15.30–20 h ● Obert 24 de desembre 9.30–14 h ● Només matí 25 i 26 de desembre ● Tancat · Nadal i Sant Esteve 28, 29 i 30 de desembre 9.30–14 h · 15.30–20 h ● Obert 31 de desembre 9.30–14 h ● Només matí 1 i 2 de gener de 2027 ● Tancat · Cap d'Any i tancament 4 de gener de 2027 9.30–14 h · 15.30–20 h ● Obert 5 de gener de 2027 9.30–14 h ● Només matí 6 de gener de 2027 ● Tancat · Dia de Reis 🌿🔴✨🎄🟡🌿✨🔴🎄🌿 Tancaments del servei durant el 2027: 25 al 29 de març – Tancat (Setmana Santa). 1 de maig – Tancat (festiu). 23 de juny – Tancament de tarda per vigília de festiu. Horari: de 9.30 a 14 h. 24 de juny – Tancat (Sant Joan). 3 de juliol – Tancat (dissabte de pont de Festa Major). 5 de juliol – Tancat (Festa Major). 11 de setembre – Tancat (Diada Nacional de Catalunya). 11 d’octubre – Tancat (pont). 12 d’octubre – Tancat (festiu). 1 de novembre – Tancat (Tots Sants). 7 de desembre – Tancat (pont). 8 de desembre – Tancat (festiu). 24 de desembre – Tancament de tarda per vigília de festiu. Horari: de 9.30 a 14 h. 25 i 26 de desembre – Tancat (Nadal i Sant Esteve). 31 de desembre – Tancament de tarda per vigília de festiu. Horari: de 9.30 a 14 h. 1 de gener de 2028 – Tancat (Cap d’Any). 5 de gener de 2028 – Tancament de tarda per vigília de festiu. Horari: de 9.30 a 14 h. 6 de gener de 2028 – Tancat (Reis). 8 de gener de 2028 – Tancat (dissabte de torn de Nadal). ⏰ Horari habitual Dilluns a divendres: 9 h a 20 h Dissabte: 9 h – 19 h Diumenge i festius: tancat Proper tancament per festiu: 24 desembre – tancat tarda previ festiu (horari 9:30 a 14h) Es deixen d'oferir serveis 15 minuts abans del tancament de la biblioteca.",
+   "text": "🌙 AULES D'ESTUDI NOCTURN – BIBLIOTECA CENTRAL DE TERRASSA Del 14 de desembre de 2026 al 30 de gener de 2027 Durant el període d'exàmens, la Biblioteca Central de Terrassa (BCT) amplia el seu horari habitual per oferir un espai d'estudi nocturn. 🕒 Horari especial De dilluns a divendres: de 20 a 24 h. Dissabtes: de 19 a 24 h. 📅 Dies de tancament Desembre de 2026: 24, 25, 26, 27 i 31. Gener de 2027: 1, 2, 5 i 6. Durant aquest horari, la biblioteca funcionarà com a aula d'estudi i disposarà de connexió Wi-Fi. ℹ️ Més informació: Aules d'estudi – Ajuntament de Terrassa 🌿🎄✨🔴🌿🟡✨🎄🌿 🎄 Horari de Nadal Biblioteca Central de Terrassa · 2026–2027 Del 21 de desembre al 6 de gener 21, 22 i 23 de desembre 9.30–14 h · 15.30–20 h ● Obert 24 de desembre 9.30–14 h ● Només matí 25 i 26 de desembre ● Tancat · Nadal i Sant Esteve 28, 29 i 30 de desembre 9.30–14 h · 15.30–20 h ● Obert 31 de desembre 9.30–14 h ● Només matí 1 i 2 de gener de 2027 ● Tancat · Cap d'Any i tancament 4 de gener de 2027 9.00 h - 20 h ● Obert 5 de gener de 2027 9.30–14 h ● Només matí 6 de gener de 2027 ● Tancat · Dia de Reis 🌿🔴✨🎄🟡🌿✨🔴🎄🌿 Tancaments del servei durant el 2027: 25 al 29 de març – Tancat (Setmana Santa). 1 de maig – Tancat (festiu). 23 de juny – Tancament de tarda per vigília de festiu. Horari: de 9.30 a 14 h. 24 de juny – Tancat (Sant Joan). 3 de juliol – Tancat (dissabte de pont de Festa Major). 5 de juliol – Tancat (Festa Major). 11 de setembre – Tancat (Diada Nacional de Catalunya). 11 d’octubre – Tancat (pont). 12 d’octubre – Tancat (festiu). 1 de novembre – Tancat (Tots Sants). 7 de desembre – Tancat (pont). 8 de desembre – Tancat (festiu). 24 de desembre – Tancament de tarda per vigília de festiu. Horari: de 9.30 a 14 h. 25 i 26 de desembre – Tancat (Nadal i Sant Esteve). 31 de desembre – Tancament de tarda per vigília de festiu. Horari: de 9.30 a 14 h. 1 de gener de 2028 – Tancat (Cap d’Any). 5 de gener de 2028 – Tancament de tarda per vigília de festiu. Horari: de 9.30 a 14 h. 6 de gener de 2028 – Tancat (Reis). 8 de gener de 2028 – Tancat (dissabte de torn de Nadal). ⏰ Horari habitual Dilluns a divendres: 9 h a 20 h Dissabte: 9 h – 19 h Diumenge i festius: tancat Proper tancament per festiu: 24 desembre – tancat tarda previ festiu (horari 9:30 a 14h) Es deixen d'oferir serveis 15 minuts abans del tancament de la biblioteca.",
    "font": "bibliotecavirtual.diba.cat",
    "url": "https://bibliotecavirtual.diba.cat/terrassa-biblioteca-central",
    "actualitzat": "2026-12-21"
+  },
+  "horari_especial": {
+   "titol": "Horari de Nadal",
+   "periodes": [
+    {
+     "inici": "2026-12-21",
+     "fi": "2026-12-23",
+     "hores": "De 9.30 h a 14 h i de 15.30 h a 20 h"
+    },
+    {
+     "inici": "2026-12-24",
+     "fi": "2026-12-24",
+     "hores": "De 9.30 h a 14 h"
+    },
+    {
+     "inici": "2026-12-25",
+     "fi": "2026-12-26",
+     "hores": "Tancat"
+    },
+    {
+     "inici": "2026-12-28",
+     "fi": "2026-12-30",
+     "hores": "De 9.30 h a 14 h i de 15.30 h a 20 h"
+    },
+    {
+     "inici": "2026-12-31",
+     "fi": "2026-12-31",
+     "hores": "De 9.30 h a 14 h"
+    },
+    {
+     "inici": "2027-01-01",
+     "fi": "2027-01-02",
+     "hores": "Tancat"
+    },
+    {
+     "inici": "2027-01-04",
+     "fi": "2027-01-04",
+     "hores": "De 9 h a 20 h"
+    },
+    {
+     "inici": "2027-01-05",
+     "fi": "2027-01-05",
+     "hores": "De 9.30 h a 14 h"
+    },
+    {
+     "inici": "2027-01-06",
+     "fi": "2027-01-06",
+     "hores": "Tancat"
+    }
+   ]
   }
  },
  {

@@ -106,6 +106,18 @@ compatibilitat amb el codi existent) amb aquesta forma:
 
 Com que un enllaç web gairebé mai canvia, no cal actualitzar-ho gaire sovint.
 
+### Horaris especials (Nadal, etc.)
+
+El camp opcional `horari_especial` es manté a mà i no el toca cap workflow. Els
+dies que cobreix, mana sobre l'horari setmanal; passat l'últim dia, desapareix sol:
+
+```json
+"horari_especial": {
+  "titol": "Horari de Nadal",
+  "periodes": [{"inici": "2026-12-24", "fi": "2026-12-24", "hores": "De 9.30 h a 14 h"}]
+}
+```
+
 ## Actualització automàtica (GitHub Actions)
 
 Hi ha dos workflows que s'executen sols i publiquen si hi ha canvis:

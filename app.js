@@ -114,6 +114,36 @@ function horariVigent(lib){
   return (md >= mdEstiu || md < mdHivern) ? estiu : hivern;
 }
 
+// Horari especial amb dates (p. ex. Nadal), mantingut a mà al camp "horari_especial":
+// {titol, periodes: [{inici, fi, hores}]}. Mana sobre l'horari setmanal els dies que cobreix
+// i deixa de mostrar-se sol l'endemà de l'últim dia. Els sync automàtics no el toquen.
+function horariEspecial(lib, ref = today){
+  const e = lib.horari_especial;
+  if(!e || !e.periodes || !e.periodes.length) return null;
+  const avui = isoDia(ref);
+  if(avui > e.periodes[e.periodes.length - 1].fi) return null;
+  return {...e, avui: e.periodes.find(p => avui >= p.inici && avui <= p.fi) || null,
+    comencat: avui >= e.periodes[0].inici};
+}
+
+function renderHorariEspecial(e){
+  const fmt = iso => new Date(iso + 'T00:00:00').toLocaleDateString('ca-ES', {day:'2-digit', month:'2-digit'});
+  const files = e.periodes.map(p => `
+      <div class="horari-row${p === e.avui ? ' is-today' : ''}">
+        <span class="horari-day">${p.inici === p.fi ? fmt(p.inici) : `${fmt(p.inici)} – ${fmt(p.fi)}`}</span>
+        <span class="horari-hours">${p.hores}</span>
+      </div>`).join('');
+  return `
+      <details class="horari-setmana" open>
+        <summary>
+          <svg class="horari-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span class="horari-txt">${e.titol}</span>
+          <span class="horari-chev" aria-hidden="true">&#9662;</span>
+        </summary>
+        <div class="horari-week">${files}</div>
+      </details>`;
+}
+
 function renderHorarisBlock(lib){
   const h = lib.horaris;
   if(!h) return '';
@@ -122,9 +152,10 @@ function renderHorarisBlock(lib){
   let horariHtml = '';
   if(sched){
     const avuiKey = DIES[today.getDay()];
-    const avuiText = (sched[avuiKey] || '').trim() || 'Tancat';
+    const especial = horariEspecial(lib);
+    const avuiText = (especial && especial.avui) ? especial.avui.hores : ((sched[avuiKey] || '').trim() || 'Tancat');
     const files = Object.keys(DIES_LABEL).map(k => `
-      <div class="horari-row${k === avuiKey ? ' is-today' : ''}">
+      <div class="horari-row${k === avuiKey && !(especial && especial.avui) ? ' is-today' : ''}">
         <span class="horari-day">${DIES_LABEL[k]}</span>
         <span class="horari-hours">${(sched[k] || '').trim() || 'Tancat'}</span>
       </div>
@@ -134,10 +165,11 @@ function renderHorarisBlock(lib){
         <span class="horari-avui-label">Avui</span>
         <span class="horari-avui-hores">${avuiText}</span>
       </div>
+      ${especial ? renderHorariEspecial(especial) : ''}
       <details class="horari-setmana">
         <summary>
           <svg class="horari-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-          <span class="horari-txt">Veure horari complet de la setmana</span>
+          <span class="horari-txt">${especial && especial.comencat ? 'Veure horari habitual de la setmana' : 'Veure horari complet de la setmana'}</span>
           <span class="horari-chev" aria-hidden="true">&#9662;</span>
         </summary>
         <div class="horari-week">${files}</div>
