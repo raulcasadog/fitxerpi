@@ -130,7 +130,8 @@ Hi ha dos workflows que s'executen sols i publiquen si hi ha canvis:
 - **"Actualitza avisos de biblioteques"** (`sync-avisos.yml` → `scripts/sync-avisos.js`):
   dilluns i dijous llegeix la fitxa de cada biblioteca a la Biblioteca virtual
   i desa els avisos puntuals (horaris de Nadal, tancaments, vagues…) al camp
-  `avisos`. Si les comprovacions de `resum-avisos.js` fallen, no publica res.
+  `avisos`. Si la web no respon, ho torna a provar fins a 4 vegades en uns 20 minuts.
+  Si les comprovacions de `resum-avisos.js` fallen, no publica res.
 
 Per executar-los a mà: pestanya **Actions** → tria el workflow → **Run workflow**.
 Si no marques "Publicar", només fan la prova i mostren el resultat.

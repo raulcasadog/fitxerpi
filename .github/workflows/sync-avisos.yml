@@ -30,7 +30,7 @@ concurrency:
 jobs:
   actualitza:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45 # inclou fins a 20 min d'esperes si la web de la DIBA no respon
     steps:
       - name: Descarrega el repositori
         uses: actions/checkout@v4

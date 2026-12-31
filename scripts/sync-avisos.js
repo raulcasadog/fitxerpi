@@ -200,8 +200,31 @@ function extractObservacions(pageHtml) {
 
 async function fetchText(url) {
   const res = await fetch(url);
-  if (!res.ok) throw new Error(`HTTP ${res.status} a ${url}`);
+  if (!res.ok) {
+    const err = new Error(`HTTP ${res.status} a ${url}`);
+    err.status = res.status;
+    throw err;
+  }
   return res.text();
+}
+
+// Els servidors de la DIBA cauen de tant en tant. Si el directori no respon, es torna
+// a provar després d'aquestes esperes (en minuts) abans de donar el procés per fallit.
+const ESPERES_MIN = [2, 4, 6, 8];
+
+async function fetchTextAmbReintents(url) {
+  for (let intent = 0; ; intent++) {
+    try {
+      return await fetchText(url);
+    } catch (err) {
+      // Un 4xx (p. ex. la pàgina ja no existeix) no s'arregla esperant.
+      const definitiu = err.status >= 400 && err.status < 500 && err.status !== 408 && err.status !== 429;
+      if (definitiu || intent >= ESPERES_MIN.length) throw err;
+      const motiu = (err.cause && err.cause.message) || err.message;
+      console.log(`  Intent ${intent + 1} de ${ESPERES_MIN.length + 1} fallit (${motiu}). Es torna a provar en ${ESPERES_MIN[intent]} min...`);
+      await new Promise(r => setTimeout(r, ESPERES_MIN[intent] * 60 * 1000));
+    }
+  }
 }
 
 async function testOne(slugOrUrl) {
@@ -223,7 +246,7 @@ async function testOne(slugOrUrl) {
 
 async function main() {
   console.log('Descarregant directori de bibliotecavirtual.diba.cat...');
-  const directoryHtml = await fetchText(DIRECTORY_URL);
+  const directoryHtml = await fetchTextAmbReintents(DIRECTORY_URL);
   const rows = extractRows(directoryHtml);
   console.log(`Trobades ${rows.length} files amb enllaç a fitxa individual al directori.`);
   if (rows.length < 100) {
